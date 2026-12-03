@@ -1,0 +1,21 @@
+body{background:#f6f8f8;color:#152c35;letter-spacing:0}
+main{max-width:1050px;padding-top:28px}
+h1{font-size:40px;letter-spacing:0;line-height:1.15;margin:12px 0}
+h2{font-size:28px;letter-spacing:0}h3{font-size:21px;letter-spacing:0}
+.eyebrow{font-size:14px;letter-spacing:0;text-transform:none}
+.lead{margin-top:0}.downloads{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.downloads .button{margin:0;border-radius:6px}
+.infographic{margin:0 0 32px}.infographic img{display:block;width:100%;height:auto;aspect-ratio:3/5;border:1px solid #cbd7da}
+figcaption{max-width:900px;font-size:14px;line-height:1.5;margin-top:10px}
+.principles{margin:20px 0}.principles dt{font-size:19px;font-weight:700;margin-top:16px;color:#086f68}
+.principles dd{margin:3px 0 0;max-width:850px}
+.research-table{overflow-x:auto;margin:20px 0;border:1px solid #cbd7da;max-width:100%}
+.research-table table{width:100%;min-width:720px;font-size:16px;background:white}
+.research-table th,.research-table td{min-width:0;padding:14px;line-height:1.45}
+.research-table thead{background:#e6ebef;color:#152c35}
+.research-table tbody th{width:21%}.research-table caption{font-size:16px}
+section{margin-top:36px}p,li,dd{overflow-wrap:anywhere}a{overflow-wrap:anywhere}
+.skip{position:absolute;left:16px;top:-100px;background:white;color:#152c35;padding:10px;z-index:1}
+.skip:focus{top:10px}
+@media(max-width:600px){main{padding:25px 16px}header{padding:20px 16px}h1{font-size:32px}h2{font-size:25px}.downloads{align-items:flex-start;flex-direction:column}.downloads a{max-width:100%}.lead{font-size:19px}nav span{display:flex;gap:14px;flex-wrap:wrap}section{margin-top:28px}}
+@media print{body{background:white}h1{font-size:26pt}.downloads,.skip{display:none}.infographic{break-after:page}.research-table{overflow:visible}.research-table table{min-width:0;font-size:10pt}}

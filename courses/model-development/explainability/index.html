@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Explainable AI | Yadunandan Mandalaneni</title>
+  <meta name="description" content="A visual guide to explainable AI, validation, and performance metrics, with documented research and an accessible text version.">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="artifact.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to artifact</a>
+<header><nav aria-label="Main navigation"><a href="../../../index.html">Yadunandan Mandalaneni</a><span><a href="../../../index.html#work">Portfolio</a> &nbsp; <a href="../neural-network-components/">Neural network artifact</a> &nbsp; <a href="https://github.com/Nandan09-12/Nandan09-12.github.io">Source repository</a></span></nav></header>
+<main id="main">
+  <p class="eyebrow">Artifact 03 / AIML-501 / Assignment 4.4</p>
+  <h1>Explainable AI</h1>
+  <p class="lead">Evidence for trust in language models</p>
+  <div class="downloads" aria-label="Artifact downloads"><a class="button" href="explainable-ai-infographic.pdf">Download infographic PDF</a><a class="button secondary" href="explanatory-document.docx">Download explanatory document</a><a href="#accessible-text">Read accessible text</a></div>
+  <figure class="infographic"><a href="explainable-ai-infographic.pdf" aria-label="Open the full-size explainable AI infographic PDF"><img src="infographic.webp" width="1320" height="2200" alt="Explainable AI infographic comparing explainability, validation, and metrics, with research from OpenAI, Anthropic, Google, and Meta. Complete text follows."></a><figcaption>Original visual artifact. Research examples are dated 2024-2025; metric guidance is cited separately. Open the PDF for full-size viewing and clickable sources.</figcaption></figure>
+
+  <section aria-labelledby="explanation"><h2 id="explanation">Artifact explanation</h2>
+    <p>This infographic presents explainable AI as evidence that helps people understand and question a model's output. It separates three questions: what supports the answer, whether the system works on new or difficult cases, and which errors matter in practice. The industry comparison distinguishes internal interpretability research from documentation and released model weights. OpenAI's GPT-4 feature research and Anthropic's Claude circuit tracing investigate selected internal patterns [1, 2]. Google's Gemini reporting and Gemma Scope are different forms of transparency, and Gemma research does not expose Gemini's internals [3, 4]. Meta's Llama model card and weights support independent scrutiny without automatically explaining individual outputs [5]. A generated rationale should be checked rather than accepted as a verified internal trace [6].</p>
+    <p>I used a three-column opening, a concise research comparison, and a validation sequence to make the relationships visible to a non-technical reader. Teal marks explanations, blue marks testing, and rose marks measurement; text labels preserve meaning without relying on color. Precision, recall, and F1 connect error counts to decisions, while grounding checks connect claims to source evidence [7]. The practical example shows why a cited explanation still needs fact checking. This artifact demonstrates research synthesis, responsible AI evaluation, and communication of uncertainty, complementing the portfolio's earlier algorithm comparison and neural-network work. It is an educational synthesis of documented research, not a model benchmark or a claim that complete explainability has been achieved.</p>
+  </section>
+
+  <section aria-labelledby="accessible-text"><h2 id="accessible-text">Complete infographic text</h2>
+    <p>Explainable AI makes outputs understandable enough to question, verify, and improve. In healthcare, finance, or law, a plausible answer still needs evidence.</p>
+    <dl class="principles"><dt>Explain</dt><dd>Why this output? Inspect relevant evidence and limits.</dd><dt>Validate</dt><dd>Does it hold up? Test unseen and difficult cases.</dd><dt>Measure</dt><dd>Which errors matter? Report quality, risk, and group gaps.</dd></dl>
+    <h3>What makes explanation difficult?</h3>
+    <ul><li><strong>Complexity:</strong> Many interacting components make a complete explanation difficult.</li><li><strong>Faithfulness:</strong> A convincing rationale may omit what influenced the answer [6].</li><li><strong>Data and bias:</strong> Uneven coverage can hide failures for particular groups or languages.</li><li><strong>Accountability:</strong> Privacy, audit records, and human review still matter. Explanation alone is not compliance.</li></ul>
+    <h3>What industry is doing</h3>
+    <div class="research-table" role="region" aria-label="Research comparison" tabindex="0"><table><caption>Selected documented examples from 2024-2025</caption><thead><tr><th scope="col">Organization and model</th><th scope="col">Approach</th><th scope="col">What it helps reveal</th><th scope="col">Limit to remember</th></tr></thead><tbody>
+      <tr><th scope="row">OpenAI, GPT-4</th><td>Sparse autoencoders [1]</td><td>Find patterns in internal activity.</td><td>Partial features, not a complete explanation.</td></tr>
+      <tr><th scope="row">Anthropic, Claude 3.5 Haiku</th><td>Circuit tracing [2]</td><td>Map and test links among features.</td><td>Approximate, prompt-specific mechanisms.</td></tr>
+      <tr><th scope="row">Google, Gemini and Gemma</th><td>Reports [3]; Gemma Scope [4]</td><td>Document Gemini tests; inspect Gemma features.</td><td>Gemma tools do not reveal Gemini internals.</td></tr>
+      <tr><th scope="row">Meta, Llama 3.1</th><td>Model card and weights [5]</td><td>Enable documentation and independent study.</td><td>Access alone does not explain a decision.</td></tr>
+    </tbody></table></div>
+    <p><strong>Terms:</strong> A feature is a pattern in internal model activity. Sparse autoencoders try to separate that activity into a limited set of active features. Circuit tracing investigates how selected features interact. A model card documents a model's intended uses, evaluation, and limitations.</p>
+    <h3>Validate the answer and its explanation</h3>
+    <ol><li><strong>Hold out new cases:</strong> Keep final tests separate from prompt tuning.</li><li><strong>Stress the inputs:</strong> Vary wording, context position, language, and missing facts.</li><li><strong>Check explanations:</strong> Change one input; test whether the explanation tracks the result.</li><li><strong>Review and monitor:</strong> Inspect group gaps, errors, and changes after updates.</li></ol>
+    <h3>Measure performance without confusing it with explanation</h3>
+    <dl class="principles"><dt>Precision</dt><dd>How many flagged cases are truly positive?</dd><dt>Recall</dt><dd>How many actual positives are found?</dd><dt>F1</dt><dd>How do precision and recall balance?</dd><dt>Grounding</dt><dd>Which answer claims are supported by evidence?</dd></dl>
+    <p>Precision, recall, and F1 require defined positive labels and apply to classification tasks such as flagging an output for review [7]. For open-ended answers, a grounding check can measure the share of verifiable claims supported by the cited evidence. These measures do not, by themselves, establish that an explanation faithfully represents internal computations.</p>
+    <p><strong>Example:</strong> A summary says "40 cases" and cites a report. Open the cited passage, verify the count, and ask what evidence is missing. A citation is not proof.</p>
+    <p><strong>A fluent rationale is not a verified internal trace [6].</strong> Attention visualizations and probing can suggest what information is represented; perturbation and intervention tests are needed to investigate whether that information affects an output. A fluent explanation alone does not answer that causal question.</p>
+  </section>
+
+  <section aria-labelledby="project"><h2 id="project">Project context and skills</h2>
+    <h3>Objective and challenge</h3><p>Communicate explainability, validation, and evaluation to a non-technical audience without treating a generated rationale as proof. The challenge is to separate partial mechanistic evidence, behavioral measurement, and transparency documentation.</p>
+    <h3>Approach and outcome</h3><p>I compared primary research and model documentation, created an original infographic, and supplied an accessible HTML transcript with downloadable files. The outcome is a teaching artifact and an evidence-checking framework, rather than a trained model or measured production result.</p>
+    <h3>Skills and tools</h3><p>Research synthesis, AI interpretability literacy, validation design, metric selection, information design, Python, ReportLab, Word document generation, HTML/CSS, and GitHub Pages. ChatGPT/Codex assisted with research synthesis, artifact production, and portfolio implementation. Sources below support the factual claims.</p>
+    <h3>Relevance</h3><p>This work supports my goal of communicating AI engineering decisions clearly, including their uncertainty and limits. It demonstrates a different skill set from the first artifact's algorithm taxonomy: evaluating the evidence behind trustworthy model behavior.</p>
+  </section>
+
+  <section aria-labelledby="sources"><h2 id="sources">Sources</h2><ol>
+    <li id="source-1"><a href="https://openai.com/index/extracting-concepts-from-gpt-4/">OpenAI. (2024). Extracting concepts from GPT-4.</a></li>
+    <li id="source-2"><a href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html">Lindsey et al. (2025). On the biology of a large language model.</a></li>
+    <li id="source-3"><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_v1_5_report.pdf">Gemini Team. (2024). Gemini 1.5 technical report.</a></li>
+    <li id="source-4"><a href="https://arxiv.org/abs/2408.05147">Lieberum et al. (2024). Gemma Scope.</a></li>
+    <li id="source-5"><a href="https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct">Meta. (2024). Llama 3.1 model card.</a></li>
+    <li id="source-6"><a href="https://arxiv.org/abs/2305.04388">Turpin et al. (2023). Unfaithful explanations in chain-of-thought prompting.</a></li>
+    <li id="source-7"><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">Google Developers. (2026). Classification metrics.</a></li>
+  </ol></section>
+  <p><a href="../../../index.html#work">Return to portfolio work</a></p>
+</main><footer>Yadunandan Mandalaneni, Model Development, 2026</footer>
+</body></html>
